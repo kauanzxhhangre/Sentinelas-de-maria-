@@ -1,0 +1,183 @@
+<<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentinela de Maria - Grupo Católico</title>
+    <style>
+        /* Estilos Gerais */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #87CEEB; /* Azul Céu */
+            color: #2c3e50;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        h1, h2 { text-align: center; color: #5d8aa8; }
+        
+        .descricao-grupo {
+            text-align: center;
+            font-style: italic;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        /* Efeito de Rosas Caindo */
+        .rose {
+            position: fixed;
+            top: -10%;
+            color: #fff;
+            font-size: 25px;
+            user-select: none;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* Botões Voadores */
+        .btn-voador {
+            position: fixed;
+            background-color: #aec6cf; /* Azul Bebê */
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            border: 2px solid white;
+            font-weight: bold;
+            animation: float 5s infinite ease-in-out;
+            z-index: 100;
+            cursor: pointer;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0,0); }
+            50% { transform: translate(20px, -30px); }
+        }
+
+        /* Chat e Formulário */
+        .chat-box {
+            background: #f0f8ff;
+            height: 300px;
+            overflow-y: auto;
+            border: 2px solid #aec6cf;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+
+        .mensagem { margin-bottom: 10px; padding: 5px; border-bottom: 1px solid #ddd; }
+        .santo-nome { font-weight: bold; color: #5d8aa8; }
+
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        .btn-enviar { background-color: #aec6cf; color: white; border: none; cursor: pointer; font-weight: bold; }
+
+        /* História */
+        .historia { margin-top: 40px; padding: 20px; border-top: 2px solid #aec6cf; }
+    </style>
+</head>
+<body>
+
+    <div class="btn-voador" style="top: 15%; left: 5%;">Rosário</div>
+    <div class="btn-voador" style="top: 40%; right: 5%; animation-delay: 2s;">Eucaristia</div>
+
+    <div class="container">
+        <div class="header">
+            <h1>Sentinela de Maria</h1>
+            <p class="descricao-grupo">Grupo de Oração e Perseverança</p>
+        </div>
+
+        <section>
+            <h2>Identificação</h2>
+            <input type="text" id="nomeReal" placeholder="Seu Nome">
+            <input type="text" id="santoDevocao" placeholder="Seu Santo de Devoção">
+        </section>
+
+        <section>
+            <h2>Chat da Comunidade</h2>
+            <div class="chat-box" id="chatBox">
+                <div class="mensagem"><em>Bem-vindo ao chat! Identifique-se acima para começar.</em></div>
+            </div>
+            <input type="text" id="msgInput" placeholder="Digite sua mensagem...">
+            <button class="btn-enviar" onclick="enviarMensagem()">Enviar ao Chat</button>
+        </section>
+
+        <section>
+            <p><strong>Escreva sua opinião tempo real</strong></p>
+            <input type="text" id="opniaoInput" placeholder="O que você pensa sobre o tema de hoje?">
+            <button class="btn-enviar" onclick="votar()">Enviar Opinião</button>
+            <div id="listaOpnioes" style="margin-top: 10px; font-size: 0.9em; color: #555;"></div>
+        </section>
+
+        <div class="historia">
+            <h2>História de Nossa Senhora de Fátima</h2>
+            <p>Em 1917, na Cova da Iria, a Virgem Maria apareceu a três pastorinhos: Lúcia, Francisco e Jacinta. Ela trazia uma mensagem de conversão e o pedido da oração diária do Terço pela paz no mundo.</p>
+            <h3>O Milagre do Sol</h3>
+            <p>No dia 13 de outubro, perante 70 mil pessoas, o sol "dançou" no céu. Ele girou como uma roda de fogo e pareceu precipitar-se sobre a terra. O milagre secou o solo lamacento e as roupas da multidão instantaneamente, confirmando a divindade das aparições.</p>
+        </div>
+    </div>
+
+    <script>
+        // Sistema de Rosas Caindo
+        function createRose() {
+            const rose = document.createElement('div');
+            rose.classList.add('rose');
+            rose.innerText = '🌹'; // Você pode usar '🌸' para rosas brancas se preferir
+            rose.style.left = Math.random() * 100 + "vw";
+            rose.style.animationDuration = Math.random() * 3 + 7 + "s";
+            rose.style.opacity = Math.random();
+            document.body.appendChild(rose);
+            setTimeout(() => { rose.remove(); }, 10000);
+        }
+        setInterval(createRose, 500);
+
+        // Sistema de Chat
+        function enviarMensagem() {
+            const santo = document.getElementById('santoDevocao').value || "Fiel";
+            const msg = document.getElementById('msgInput').value;
+            const chat = document.getElementById('chatBox');
+
+            if(msg.trim() !== "") {
+                const div = document.createElement('div');
+                div.className = 'mensagem';
+                div.innerHTML = `<span class="santo-nome">[${santo}]:</span> ${msg}`;
+                chat.appendChild(div);
+                document.getElementById('msgInput').value = "";
+                chat.scrollTop = chat.scrollHeight;
+            }
+        }
+
+        // Sistema de Opinião
+        function votar() {
+            const op = document.getElementById('opniaoInput').value;
+            const lista = document.getElementById('listaOpnioes');
+            if(op.trim() !== "") {
+                lista.innerHTML += `<div>• ${op}</div>`;
+                document.getElementById('opniaoInput').value = "";
+            }
+        }
+    </script>
+</body>
+</html>
